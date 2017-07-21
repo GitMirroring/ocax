@@ -29,7 +29,7 @@ echo '<div class="comments">';
 
 $comments = Comment::model()->findAllByAttributes(array('model'=>get_class($model), 'model_id'=>$model->id));
 $visible='';
-if(!$comments){
+if (!$comments) {
 	$visible='style="display:none;"';
 }
 
@@ -37,7 +37,7 @@ echo '<div class="show_comments_link link" '.$visible.' onClick="js:toggleCommen
 echo __('Comments').' (<span class="comment_count">'.count($comments).'</span>)';
 echo '</div>';
 
-if(!$comments){
+if (!$comments) {
 	echo '<div class="add_comment">';
 	echo '<span class="link add_comment_link" onClick=\'js:getCommentForm("'.$modelName.'",'.$model->id.',this)\'>'.__('Add comment').'</span>';
 	echo '</div>';	

@@ -25,7 +25,7 @@
 <div class="comment" id="comment_<?php echo $data->id;?>">
 	<p style="margin-bottom:5px;margin-top:-10px">
 	<?php
-	if($data->thread_position){
+	if ($data->thread_position) {
 		echo '<span id="comment_'.$data->model.$data->model_id.'_'.$data->thread_position.'">#'.$data->thread_position.'</span> ';
 	}
 	?>
@@ -38,9 +38,11 @@
 
 	<?php 
 		echo __('comments on the').' '.format_date($data->created,1);
-		if($data->user == Yii::app()->user->getUserID() || $data->isModerator(Yii::app()->user->getUserID()))
+		if ($data->user == Yii::app()->user->getUserID() || $data->isModerator(Yii::app()->user->getUserID())) {
 			echo '<i class="icon-cancel-circle red" style="cursor:pointer;" onClick="js:deleteComment('.$data->id.')"></i>';
+		}
 	?>
+	
 	</p>
 	<p style="margin-bottom:-5px;">
 	<?php

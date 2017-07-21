@@ -136,19 +136,20 @@ class Comment extends CActiveRecord
 	public function belongsToEnquiry()
 	{
 		if($this->model == 'Enquiry' || $this->model == 'Reply'){
-			if($this->model == 'Reply'){
+			if ($this->model == 'Reply') {
 				$reply = Reply::model()->findByPk($this->model_id);
 				if (!$reply){
 					throw new CHttpException(404,'The requested Reply does not exist.');
 				}
 				return $reply->enquiry0;
 			}
-			if($this->model == 'Enquiry')
+			if ($this->model == 'Enquiry') {
 				$enquiry = Enquiry::model()->findByPk($this->model_id);
 				if (!$enquiry){
 					throw new CHttpException(404,'The requested Enquiry does not exist.');
 				}
 				return $enquiry;
+			}
 		}
 		return Null;
 	}
@@ -156,7 +157,7 @@ class Comment extends CActiveRecord
 	public function isModerator($user_id)
 	{
 		if($enquiry = $this->belongsToEnquiry()){
-			if($enquiry->teamMember->id == $user_id)
+			if($enquiry->teamMember && $enquiry->teamMember->id == $user_id)
 				return 1;
 		}
 		return 0;

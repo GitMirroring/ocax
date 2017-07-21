@@ -726,10 +726,12 @@ class EnquiryController extends Controller
 	{
 		$this->pageTitle=CHtml::encode(Config::model()->findByPk('siglas')->value.' '.__('Manage enquiry'));
 		$model=$this->loadModel($id);
-		if($model->state == ENQUIRY_PENDING_VALIDATION)
+		if ($model->state == ENQUIRY_PENDING_VALIDATION) {
 			$this->redirect(array('manage','id'=>$model->id));
-		if($model->state == ENQUIRY_REJECTED && $model->team_member != Null)
+		}
+		if ($model->state == ENQUIRY_REJECTED && $model->team_member != Null) {
 			$this->redirect(array('manage','id'=>$model->id));
+		}
 		
 		$this->render('adminView',array('model'=>$model));
 	}
